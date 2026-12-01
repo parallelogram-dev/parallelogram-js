@@ -41,6 +41,15 @@ describe('Scrollreveal', () => {
     expect([element.getAttribute('style'), getComputedStyle(element).opacity]).toEqual([null, '1']);
   });
 
+  it('reveals an element too tall for a tenth of it to fit in the viewport', async () => {
+    scrollreveal = new Scrollreveal();
+    const element = section(`style="height: ${window.innerHeight * 20}px"`);
+
+    scrollreveal.mount(element);
+
+    await vi.waitFor(() => expect(stateOf(element)).toBe('visible'), WAIT);
+  });
+
   it('shares one observer between elements with the same options', () => {
     scrollreveal = new Scrollreveal();
     const created = vi.spyOn(window, 'IntersectionObserver');

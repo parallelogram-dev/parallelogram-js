@@ -16,14 +16,14 @@ export default {
     {
       name: 'data-reveal-threshold',
       type: 'number',
-      default: 0.1,
+      default: 0,
       option: 'threshold',
-      description: 'Visible fraction that starts the reveal',
+      description: 'Visible fraction of the element that starts the reveal',
     },
     {
       name: 'data-reveal-root-margin',
       type: 'string',
-      default: '0px',
+      default: '0px 0px -10% 0px',
       option: 'rootMargin',
       description: 'Grows or shrinks the viewport used to detect the element',
     },

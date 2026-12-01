@@ -11,12 +11,17 @@ import { prefersReducedMotion, whenAnimationsFinish } from '../utils/motion.js';
  * as an option animates with JavaScript. Under reduced motion elements are shown at once, without
  * delays. Elements with the same threshold and root margin share one IntersectionObserver.
  *
+ * By default an element reveals once its top edge is a tenth of the viewport's height above the
+ * bottom of the viewport, whatever its size. A threshold would measure a fraction of the element
+ * instead, which an element more than ten viewports tall could never show, so it would stay hidden.
+ *
  * @example
  * <section data-reveal data-reveal-delay="100">…</section>
  *
  * @attributes
- * - data-reveal-threshold: visible fraction that starts the reveal (default 0.1)
- * - data-reveal-root-margin: grows or shrinks the viewport used to detect the element (default 0px)
+ * - data-reveal-threshold: visible fraction of the element that starts the reveal (default 0)
+ * - data-reveal-root-margin: grows or shrinks the viewport used to detect the element
+ *   (default 0px 0px -10% 0px)
  * - data-reveal-once: "false" hides the element again when it leaves the viewport (default true)
  * - data-reveal-delay: milliseconds to wait before revealing (default 0)
  * - data-reveal-stagger: milliseconds between elements revealed together (default 100)
@@ -28,8 +33,8 @@ export default class Scrollreveal extends BaseComponent {
   static selector = 'data-reveal';
 
   static defaults = {
-    threshold: 0.1,
-    rootMargin: '0px',
+    threshold: 0,
+    rootMargin: '0px 0px -10% 0px',
     once: true,
     delay: 0,
     stagger: 100,

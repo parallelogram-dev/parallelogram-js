@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A `[data-reveal]` element too tall for a tenth of it to fit in the viewport, such as a long page of terms, reveals as it scrolls into view. Reveals waited for a tenth of the element to be visible, so on a short screen it never appeared. An element now reveals once its top edge is a tenth of the viewport's height above the bottom of the viewport, whatever its size: the default threshold is `0` and the default root margin `0px 0px -10% 0px`. `data-reveal-threshold` still measures a fraction of the element when it is set.
+
 ## [0.7.29] - 2026-11-19
 
 ### Fixed
